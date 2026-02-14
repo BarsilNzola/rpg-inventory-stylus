@@ -1,0 +1,31 @@
+[package]
+name = "rpg-inventory-stylus"
+version = "0.1.0"
+edition = "2021"
+authors = ["Your Name <your.email@example.com>"]
+description = "RPG Inventory System for Arbitrum Stylus"
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib", "lib"]
+path = "src/lib.rs"
+
+[dependencies]
+stylus-sdk = "1.0"
+stylus-proc = "1.0"
+mini-alloc = "0.1"
+cfg-if = "1.0"
+
+[dev-dependencies]
+stylus-sdk = { version = "1.0", features = ["test"] }
+
+[profile.release]
+codegen-units = 1
+strip = true
+lto = true
+panic = "abort"
+opt-level = "z"
+
+[features]
+default = []
+export-abi = ["stylus-sdk/export-abi"]
